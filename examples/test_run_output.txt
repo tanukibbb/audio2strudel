@@ -1,0 +1,27 @@
+wrote tests/test_song.wav: 35.3s, 112.0 BPM, A minor
+
+--- running audio2strudel on it
+loading test_song.wav ...
+separating drums from melody ...
+finding tempo and bar lines ...
+tempo 112.0 BPM, key A minor
+listening for drums ...
+transcribing notes with basic-pitch ...
+found: 35 bass notes, 8 chords, 35 lead notes, 24 kick hits, 16 snare hits, 63 hat hits
+wrote examples/test_song.strudel.js
+syntax check (node --check): OK
+
+--- detected vs truth
+tempo: detected 112.01  true 112.0
+key:   detected A minor  true A minor   (bar-1 offset 12 ms)
+kick   precision 0.92  recall 0.92  F1 0.92
+snare  precision 1.00  recall 1.00  F1 1.00
+hat    precision 1.00  recall 0.98  F1 0.99
+backend: basic-pitch
+bass   (onset+pitch)  precision 0.91  recall 1.00  F1 0.96
+lead   (onset+pitch)  precision 0.74  recall 0.81  F1 0.78
+chords: 8/8 bars have the right 3 notes (pitch classes)
+
+--- checking the output with the real Strudel pattern engine
+OK: ../../examples/test_song.strudel.js
+events per bar: 22 26 24 25 24 27 24 25  (total 197)

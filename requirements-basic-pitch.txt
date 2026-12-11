@@ -1,0 +1,4 @@
+# Installed with:  pip install --no-deps -r requirements-basic-pitch.txt
+# (the --no-deps matters: basic-pitch's own dependency list drags in TensorFlow, which is
+#  big and fragile on Macs. We run its ONNX model instead.)
+basic-pitch==0.4.0

@@ -1,0 +1,6 @@
+# Optional: only needed for  --separate  (splits a song into drums / bass / other first)
+# Big download (~2 GB with PyTorch) and slow on a laptop CPU. Install with:
+#   pip install -r requirements-demucs.txt
+torch>=2.0,<2.9
+torchaudio>=2.0,<2.9
+demucs==4.0.1

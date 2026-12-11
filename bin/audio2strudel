@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Launcher: runs audio2strudel with the Python from this project's own venv.
+# Works even when called through a symlink (e.g. ~/.local/bin/audio2strudel).
+SOURCE="${BASH_SOURCE[0]}"
+while [ -L "$SOURCE" ]; do
+  DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
+  SOURCE="$(readlink "$SOURCE")"
+  [[ "$SOURCE" != /* ]] && SOURCE="$DIR/$SOURCE"
+done
+ROOT="$(cd -P "$(dirname "$SOURCE")/.." && pwd)"
+PY="$ROOT/venv/bin/python"
+if [ ! -x "$PY" ]; then
+  echo "audio2strudel is not set up yet. Open Terminal, cd into $ROOT and run:  ./setup.sh" >&2
+  exit 1
+fi
+export PYTHONPATH="$ROOT${PYTHONPATH:+:$PYTHONPATH}"
+exec "$PY" -m audio2strudel "$@"

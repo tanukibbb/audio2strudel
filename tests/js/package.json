@@ -1,0 +1,10 @@
+{
+  "name": "audio2strudel-validate",
+  "private": true,
+  "type": "module",
+  "description": "Checks generated .js files with the real Strudel pattern engine",
+  "dependencies": {
+    "@strudel/core": "^1.0.0",
+    "@strudel/mini": "^1.0.0"
+  }
+}

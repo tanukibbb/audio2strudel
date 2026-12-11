@@ -1,0 +1,18 @@
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+# Node (only used by tests/js)
+node_modules/
+# Mac / editors
+.DS_Store
+.idea/
+.vscode/
+# Output and big files
+*.zip
+tests/test_song.wav
+*.strudel.js
+!examples/*.strudel.js
